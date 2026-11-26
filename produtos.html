@@ -1,98 +1,111 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conheça os produtos do Mundo das Patas — Petshop: acessórios, rações não perecíveis e higiene e limpeza, com imagens, descrições e preços.">
+    <meta name="description" content="Catálogo de acessórios, rações e produtos de higiene do Mundo das Patas, com imagens, descrições e preços.">
     <title>Produtos | Mundo das Patas — Petshop</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="js/site.js" defer></script>
 </head>
 <body>
-    <a href="#conteudo">Ir para o conteúdo</a>
-    <header>
-        <p><strong>Mundo das Patas — Petshop</strong></p>
-        <p>Carinho e cuidado para o dia a dia do seu pet.</p>
-        <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="produtos.html" aria-current="page">Produtos</a></li>
-                <li><a href="servicos.html">Serviços</a></li>
-            </ul>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container topbar-inner">
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="clock"><span>Horário no seu dispositivo:</span> <time id="relogio" aria-live="off">—</time></p>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+            <div class="container">
+                <a class="brand navbar-brand" href="index.html" aria-label="Mundo das Patas — Petshop, início">
+                    <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="14" cy="13" rx="5" ry="7" transform="rotate(-25 14 13)"/><ellipse cx="27" cy="10" rx="5" ry="7"/><ellipse cx="38" cy="18" rx="5" ry="7" transform="rotate(25 38 18)"/><ellipse cx="6" cy="26" rx="4" ry="6" transform="rotate(-35 6 26)"/><path d="M14 31c3-9 10-13 16-7 6 6 12 12 7 17-4 4-9-1-14-1-6 0-13 2-13-3 0-2 2-4 4-6Z"/></svg></span>
+                    <span>Mundo das Patas<small>Petshop</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir ou fechar menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produtos.html" aria-current="page">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link nav-booking" href="agendamento.html">Agendamento</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
     </header>
-
-    <main id="conteudo">
-        <h1>Catálogo de produtos</h1>
-        <p>Explore nosso catálogo de acessórios, rações não perecíveis e produtos de higiene e limpeza para o seu pet.</p>
-        <nav aria-label="Categorias de produtos">
-            <ul>
-                <li><a href="#acessorios">Acessórios</a></li>
-                <li><a href="#racoes">Rações não perecíveis</a></li>
-                <li><a href="#higiene">Higiene e limpeza</a></li>
-            </ul>
-        </nav>
-
-        <section aria-labelledby="acessorios">
-            <h2 id="acessorios">Acessórios</h2>
-            <article>
-                <h3>Coleira ajustável para cães</h3>
-                <img src="imagens/coleira-ajustavel.png" alt="Coleira verde-azulada de nylon, com ajuste de tamanho, fecho preto e argola metálica." width="240" height="240">
-                <p>Coleira de nylon com regulagem de tamanho, fecho de encaixe e argola para prender a guia. Um acessório para os passeios do cão com seu tutor.</p>
-                <p><strong>Preço: R$ 39,90</strong></p>
-            </article>
-            <article>
-                <h3>Brinquedo mordedor de borracha</h3>
-                <img src="imagens/mordedor-borracha.png" alt="Mordedor de borracha laranja em formato de osso, com superfície texturizada." width="240" height="240">
-                <p>Brinquedo de borracha em formato de osso, com textura na superfície, para momentos de brincadeira e interação com o cão.</p>
-                <p><strong>Preço: R$ 24,90</strong></p>
-            </article>
+    <main id="conteudo" tabindex="-1">
+        <div class="page-intro container">
+            <p class="eyebrow">Escolhas para cada cuidado</p><h1>Catálogo de produtos</h1>
+            <p>Explore nosso catálogo de acessórios, rações não perecíveis e produtos de higiene e limpeza para o seu pet.</p>
+            <nav class="category-nav" aria-label="Categorias de produtos"><a href="#acessorios">Acessórios</a><a href="#racoes">Rações não perecíveis</a><a href="#higiene">Higiene e limpeza</a></nav>
+        </div>
+        <section class="container catalog-section" aria-labelledby="acessorios">
+            <div class="section-heading"><div><h2 id="acessorios">Acessórios</h2><p>Para acompanhar passeios e brincadeiras.</p></div><span class="item-count">2 produtos</span></div>
+            <div class="row g-4">
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/coleira-ajustavel.png" alt="Coleira verde-azulada de nylon, com ajuste de tamanho, fecho preto e argola metálica." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Coleira ajustável para cães</h3><p>Coleira de nylon com regulagem de tamanho, fecho de encaixe e argola para prender a guia. Um acessório para os passeios do cão com seu tutor.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 39,90</p></div>
+                </article></div>
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/mordedor-borracha.png" alt="Mordedor de borracha laranja em formato de osso, com superfície texturizada." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Brinquedo mordedor de borracha</h3><p>Brinquedo de borracha em formato de osso, com textura na superfície, para momentos de brincadeira e interação com o cão.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 24,90</p></div>
+                </article></div>
+            </div>
         </section>
-
-        <section aria-labelledby="racoes">
-            <h2 id="racoes">Rações não perecíveis</h2>
-            <article>
-                <h3>Ração seca para cães adultos — 3 kg</h3>
-                <img src="imagens/racao-caes.png" alt="Embalagem laranja e creme de ração para cães adultos, identificada com 3 kg, ao lado de grãos secos." width="240" height="240">
-                <p>Ração seca em grãos para cães adultos, em embalagem de 3 kg. Produto não perecível para a alimentação diária, que deve ser armazenado em local seco e com a embalagem fechada.</p>
-                <p><strong>Preço: R$ 69,90</strong></p>
-            </article>
-            <article>
-                <h3>Ração seca para gatos adultos — 3 kg</h3>
-                <img src="imagens/racao-gatos.png" alt="Embalagem verde-azulada e creme de ração para gatos adultos, identificada com 3 kg, ao lado de grãos secos." width="240" height="240">
-                <p>Ração seca em grãos para gatos adultos, em embalagem de 3 kg. Produto não perecível para a alimentação diária, que deve ser armazenado em local seco e com a embalagem fechada.</p>
-                <p><strong>Preço: R$ 79,90</strong></p>
-            </article>
+        <section class="container catalog-section" aria-labelledby="racoes">
+            <div class="section-heading"><div><h2 id="racoes">Rações não perecíveis</h2><p>Opções de alimentação para cães e gatos adultos.</p></div><span class="item-count">2 produtos</span></div>
+            <div class="row g-4">
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/racao-caes.png" alt="Embalagem laranja e creme de ração para cães adultos, identificada com 3 kg, ao lado de grãos secos." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Ração seca para cães adultos — 3 kg</h3><p>Ração seca em grãos para cães adultos, em embalagem de 3 kg. Produto não perecível para a alimentação diária, que deve ser armazenado em local seco e com a embalagem fechada.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 69,90</p></div>
+                </article></div>
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/racao-gatos.png" alt="Embalagem verde-azulada e creme de ração para gatos adultos, identificada com 3 kg, ao lado de grãos secos." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Ração seca para gatos adultos — 3 kg</h3><p>Ração seca em grãos para gatos adultos, em embalagem de 3 kg. Produto não perecível para a alimentação diária, que deve ser armazenado em local seco e com a embalagem fechada.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 79,90</p></div>
+                </article></div>
+            </div>
         </section>
-
-        <section aria-labelledby="higiene">
-            <h2 id="higiene">Higiene e limpeza</h2>
-            <article>
-                <h3>Shampoo para cães — 500 ml</h3>
-                <img src="imagens/shampoo-caes.png" alt="Frasco de shampoo para cães com líquido verde-claro, tampa branca e indicação de 500 ml." width="240" height="240">
-                <p>Shampoo de uso externo destinado à limpeza da pelagem dos cães durante o banho. Apresentado em frasco de 500 ml com tampa dosadora.</p>
-                <p><strong>Preço: R$ 29,90</strong></p>
-            </article>
-            <article>
-                <h3>Tapete higiênico — 30 unidades</h3>
-                <img src="imagens/tapete-higienico.png" alt="Tapete higiênico branco com borda azul, acompanhado de tapetes dobrados e embalagem de 30 unidades." width="240" height="240">
-                <p>Pacote com 30 tapetes higiênicos descartáveis, com superfície absorvente e base impermeável, para organizar o espaço de higiene do pet em ambientes internos.</p>
-                <p><strong>Preço: R$ 49,90</strong></p>
-            </article>
+        <section class="container catalog-section" aria-labelledby="higiene">
+            <div class="section-heading"><div><h2 id="higiene">Higiene e limpeza</h2><p>Os cuidados que deixam a rotina mais prática.</p></div><span class="item-count">2 produtos</span></div>
+            <div class="row g-4">
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/shampoo-caes.png" alt="Frasco de shampoo para cães com líquido verde-claro, tampa branca e indicação de 500 ml." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Shampoo para cães — 500 ml</h3><p>Shampoo de uso externo destinado à limpeza da pelagem dos cães durante o banho. Apresentado em frasco de 500 ml com tampa dosadora.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 29,90</p></div>
+                </article></div>
+                <div class="col-md-6"><article class="product-card">
+                    <div class="product-image"><img src="imagens/tapete-higienico.png" alt="Tapete higiênico branco com borda azul, acompanhado de tapetes dobrados e embalagem de 30 unidades." width="320" height="320" loading="lazy"></div>
+                    <div class="product-body"><h3>Tapete higiênico — 30 unidades</h3><p>Pacote com 30 tapetes higiênicos descartáveis, com superfície absorvente e base impermeável, para organizar o espaço de higiene do pet em ambientes internos.</p><p class="price"><span class="visually-hidden">Preço: </span>R$ 49,90</p></div>
+                </article></div>
+            </div>
         </section>
     </main>
-
-    <footer>
-        <h2>Contato e informações</h2>
-        <p>Autoria: Gustavo da Silveira Costa — Fundamentos de Sistemas Web, PUCRS.</p>
-        <p><small>Projeto acadêmico demonstrativo — Fase 1.</small></p>
-        <address>Contato demonstrativo: contato@mundodaspatas.example</address>
-        <nav aria-label="Navegação do rodapé">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="produtos.html" aria-current="page">Produtos</a></li>
-                <li><a href="servicos.html">Serviços</a></li>
-            </ul>
-        </nav>
-        <p><a href="#conteudo">Voltar ao início do conteúdo</a></p>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <p class="footer-brand">Mundo das Patas <span>— Petshop</span></p>
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="academic-note"><small>Projeto acadêmico demonstrativo — Fase 2.</small></p>
+            </div>
+            <div>
+                <h2>Contato e informações</h2>
+                <address>Contato demonstrativo:<br>contato@mundodaspatas.example</address>
+                <p class="author">Autoria: Gustavo da Silveira Costa<br>Fundamentos de Sistemas Web, PUCRS.</p>
+            </div>
+            <nav aria-label="Navegação do rodapé">
+                <h2>Explore o site</h2>
+                <ul class="footer-nav"><li><a class="footer-link" href="index.html">Início</a></li>
+                    <li><a class="footer-link" href="produtos.html" aria-current="page">Produtos</a></li>
+                    <li><a class="footer-link" href="servicos.html">Serviços</a></li>
+                    <li><a class="footer-link" href="agendamento.html">Agendamento</a></li></ul>
+                <a class="footer-link back-top" href="#conteudo">Voltar ao início do conteúdo</a>
+            </nav>
+        </div>
     </footer>
 </body>
 </html>

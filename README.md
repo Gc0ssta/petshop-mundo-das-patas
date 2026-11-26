@@ -1,6 +1,6 @@
 # Mundo das Patas — Petshop
 
-Site estático de um petshop fictício, desenvolvido para a **Fase 1 da disciplina Fundamentos de Sistemas Web — PUCRS**.
+Site demonstrativo desenvolvido para a **Fase 2 de Fundamentos de Sistemas Web — PUCRS**, como evolução do catálogo da Fase 1.
 
 **Estudante:** Gustavo da Silveira Costa
 
@@ -8,59 +8,59 @@ Site estático de um petshop fictício, desenvolvido para a **Fase 1 da discipli
 
 ## Objetivo
 
-Apresentar produtos e serviços para pets, com navegação simples e informações claras sobre suas características e preços.
+Apresentar produtos e serviços para pets em uma interface responsiva e permitir a simulação de um cadastro e agendamento no navegador.
 
 ## Páginas e funcionalidades
 
-- **Início:** apresentação do petshop e atalhos para as categorias de produtos e os serviços.
-- **Produtos:** catálogo de seis produtos, cada um com imagem, descrição e preço.
-- **Serviços:** apresentação de quatro modalidades de banho e tosa, com descrição, preço e indicação de tele-busca.
+- **Início:** apresentação do petshop, carrossel de imagens com controles manuais, teclado e toque, e atalhos para o catálogo e os serviços.
+- **Produtos:** seis produtos com imagens, descrições e preços, divididos em acessórios, rações não perecíveis e higiene e limpeza.
+- **Serviços:** banho e banho e tosa, com ou sem tele-busca, preservando as quatro modalidades e valores da Fase 1.
+- **Agendamento:** formulário com dados do cliente e do pet, seleção de serviço, transporte, data e horário, resumo de preço e confirmação demonstrativa.
+- **Em todas as páginas:** menus responsivos, rodapé com autoria e contato demonstrativo e relógio atualizado automaticamente a cada segundo, no horário do dispositivo.
 
-As três páginas possuem cabeçalho, menus de navegação e rodapé com autoria e contato demonstrativo. O conteúdo tem finalidade acadêmica e os valores são fictícios.
+## Agendamento demonstrativo
 
-## Produtos e serviços
+O formulário valida campos obrigatórios, formato de e-mail, CPF com dígitos verificadores, telefone brasileiro com DDD, idade entre 0 e 99 anos e data e horário futuros. A verificação de CPF é matemática e não consulta cadastros oficiais.
 
-O catálogo contém dois produtos em cada categoria:
+Os campos usam labels, agrupamentos com legendas e mensagens de erro associadas. O resumo de erros permite acessar os campos por teclado. A confirmação recebe foco e apresenta serviço, transporte, data, horário e valor.
 
-| Categoria | Produtos |
-| --- | --- |
-| Acessórios | Coleira ajustável para cães e brinquedo mordedor de borracha. |
-| Rações não perecíveis | Ração seca para cães adultos e ração seca para gatos adultos, ambas em embalagens de 3 kg. |
-| Higiene e limpeza | Shampoo para cães de 500 ml e tapete higiênico com 30 unidades. |
+Use dados fictícios. **Não há envio, reserva real ou armazenamento de dados pessoais.** O formulário é limpo ao concluir a simulação ou sair da página; não usa cookies, localStorage, sessionStorage ou banco de dados. Sem JavaScript, os campos permanecem desabilitados.
 
-Os serviços são **banho sem tele-busca**, **banho com tele-busca**, **banho e tosa sem tele-busca** e **banho e tosa com tele-busca**. Nas opções com tele-busca, o preço inclui o transporte de ida e volta do pet.
+## Tecnologias e acessibilidade
 
-## Tecnologias
+HTML5, CSS3, JavaScript e **Bootstrap 5.3.8**, incluído localmente com sua [licença MIT](vendor/bootstrap/LICENSE). Não há dependências de instalação ou etapa de compilação.
 
-HTML5 semântico e imagens locais em PNG. A navegação utiliza links relativos, e as imagens possuem textos alternativos. O site utiliza a aparência padrão do navegador, sem CSS, Bootstrap ou JavaScript.
+A interface usa estrutura semântica, textos alternativos nas imagens, link para pular ao conteúdo, foco visível, navegação por teclado, contraste de texto e adaptação a telas menores. O carrossel não avança automaticamente, e as transições respeitam a preferência por movimento reduzido.
 
 ## Como abrir localmente
 
 1. Baixe ou clone o repositório.
 2. Abra `index.html` no navegador.
-3. Utilize os menus para acessar Produtos e Serviços.
+3. Use os menus para explorar as páginas e acessar Agendamento.
 
-Mantenha a pasta `imagens/` junto dos arquivos HTML. Não é necessário instalar dependências ou iniciar um servidor.
+Mantenha a estrutura de pastas. As imagens, o CSS e o JavaScript, incluindo Bootstrap, são locais: o site funciona sem conexão e não precisa de servidor para ser aberto.
 
-## Estrutura de arquivos
+## Estrutura essencial
 
 ```text
 petshop-mundo-das-patas/
 ├── index.html
 ├── produtos.html
 ├── servicos.html
-├── imagens/
-│   ├── coleira-ajustavel.png
-│   ├── mordedor-borracha.png
-│   ├── racao-caes.png
-│   ├── racao-gatos.png
-│   ├── shampoo-caes.png
-│   ├── tapete-higienico.png
-│   └── ORIGEM.md
+├── agendamento.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── site.js
+│   ├── validacao.js
+│   └── agendamento.js
+├── vendor/bootstrap/
+│   ├── bootstrap.min.css
+│   ├── bootstrap.bundle.min.js
+│   └── LICENSE
+├── imagens/              (seis PNGs e ORIGEM.md)
 ├── README.md
 └── .gitignore
 ```
 
-## Imagens
-
-As imagens são ilustrações demonstrativas geradas com auxílio de IA. Consulte o [registro de origem das imagens](imagens/ORIGEM.md).
+Os nomes, descrições, preços e imagens dos produtos foram preservados. As imagens são ilustrações demonstrativas geradas com auxílio de IA; veja o [registro de origem](imagens/ORIGEM.md).

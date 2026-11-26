@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'self'">
+    <meta name="description" content="Simule o agendamento de banho ou banho e tosa, com ou sem tele-busca, no Mundo das Patas.">
+    <title>Agendamento | Mundo das Patas — Petshop</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/validacao.js" defer></script>
+    <script src="js/agendamento.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container topbar-inner">
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="clock"><span>Horário no seu dispositivo:</span> <time id="relogio" aria-live="off">—</time></p>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+            <div class="container">
+                <a class="brand navbar-brand" href="index.html" aria-label="Mundo das Patas — Petshop, início">
+                    <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="14" cy="13" rx="5" ry="7" transform="rotate(-25 14 13)"/><ellipse cx="27" cy="10" rx="5" ry="7"/><ellipse cx="38" cy="18" rx="5" ry="7" transform="rotate(25 38 18)"/><ellipse cx="6" cy="26" rx="4" ry="6" transform="rotate(-35 6 26)"/><path d="M14 31c3-9 10-13 16-7 6 6 12 12 7 17-4 4-9-1-14-1-6 0-13 2-13-3 0-2 2-4 4-6Z"/></svg></span>
+                    <span>Mundo das Patas<small>Petshop</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir ou fechar menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link nav-booking" href="agendamento.html" aria-current="page">Agendamento</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="conteudo" tabindex="-1">
+        <div class="page-intro container">
+            <p class="eyebrow">Um momento de cuidado para seu pet</p><h1>Agendamento</h1>
+            <p>Escolha o serviço, a forma de transporte e o melhor momento para cuidar do seu companheiro.</p>
+            <p class="demo-notice"><strong>Agendamento demonstrativo.</strong> Use dados fictícios. A simulação não reserva um horário, não envia e não salva dados pessoais.</p>
+        </div>
+        <div class="container booking-section">
+            <section class="confirmation" id="confirmacao" aria-labelledby="titulo-confirmacao" tabindex="-1" hidden>
+                <span class="confirmation-icon" aria-hidden="true">✓</span>
+                <p class="eyebrow">Demonstração finalizada</p><h2 id="titulo-confirmacao">Simulação concluída</h2>
+                <p>Confira os detalhes escolhidos. Nenhum horário foi reservado e os dados pessoais do formulário foram descartados.</p>
+                <dl id="resumo-confirmado" class="confirmation-details"></dl>
+                <button class="btn btn-primary" id="nova-simulacao" type="button">Fazer nova simulação</button>
+            </section>
+            <div class="row g-4 g-lg-5" id="area-formulario">
+                <div class="col-lg-8">
+                    <noscript><p class="demo-notice">Ative o JavaScript para usar a simulação. O formulário permanece desabilitado para evitar o envio dos dados.</p></noscript>
+                    <form id="form-agendamento" autocomplete="off">
+                        <p class="required-note">Todos os campos são obrigatórios. Em “Sexo”, você pode escolher “Prefiro não informar”.</p>
+                        <div id="resumo-erros" class="error-summary" role="alert" tabindex="-1" hidden></div>
+                        <fieldset id="campos-agendamento" disabled>
+                            <legend class="visually-hidden">Dados para a simulação do agendamento</legend>
+                            <fieldset class="field-section">
+                                <legend>Seus dados</legend>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label" for="nome-cliente">Nome</label><input class="form-control" type="text" id="nome-cliente" name="nome-cliente" required placeholder="Ex.: Maria Silva" minlength="2" maxlength="100" aria-describedby="erro-nome-cliente"><p class="field-error" id="erro-nome-cliente" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="sexo">Sexo</label><select class="form-select" id="sexo" name="sexo" required aria-describedby="erro-sexo"><option value="">Selecione uma opção</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option><option value="nao-informar">Prefiro não informar</option></select><p class="field-error" id="erro-sexo" hidden></p></div>
+                                    <div class="col-12"><label class="form-label" for="endereco">Endereço</label><input class="form-control" type="text" id="endereco" name="endereco" required placeholder="Rua, número, bairro e cidade" minlength="5" maxlength="200" aria-describedby="erro-endereco"><p class="field-error" id="erro-endereco" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="cpf">CPF</label><input class="form-control" type="text" id="cpf" name="cpf" required placeholder="000.000.000-00" inputmode="numeric" maxlength="14" aria-describedby="cpf-ajuda erro-cpf"><p class="form-text" id="cpf-ajuda">Digite os 11 números do CPF, com ou sem pontuação.</p><p class="field-error" id="erro-cpf" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="telefone">Telefone</label><input class="form-control" type="tel" id="telefone" name="telefone" required placeholder="(51) 99999-9999" maxlength="20" aria-describedby="telefone-ajuda erro-telefone"><p class="form-text" id="telefone-ajuda">Informe um telefone brasileiro com DDD.</p><p class="field-error" id="erro-telefone" hidden></p></div>
+                                    <div class="col-12"><label class="form-label" for="email">E-mail</label><input class="form-control" type="email" id="email" name="email" required placeholder="nome@exemplo.com" maxlength="150" aria-describedby="erro-email"><p class="field-error" id="erro-email" hidden></p></div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="field-section">
+                                <legend>Dados do pet</legend>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label" for="nome-pet">Nome do pet</label><input class="form-control" type="text" id="nome-pet" name="nome-pet" required placeholder="Ex.: Amora" minlength="2" maxlength="60" aria-describedby="erro-nome-pet"><p class="field-error" id="erro-nome-pet" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="raca">Raça</label><input class="form-control" type="text" id="raca" name="raca" required placeholder="Ex.: Sem raça definida" minlength="2" maxlength="80" aria-describedby="erro-raca"><p class="field-error" id="erro-raca" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="idade">Idade em anos</label><input class="form-control" type="number" id="idade" name="idade" required placeholder="Ex.: 3" min="0" max="99" step="0.1" aria-describedby="idade-ajuda erro-idade"><p class="form-text" id="idade-ajuda">Para filhotes, use 0 ou uma fração de ano.</p><p class="field-error" id="erro-idade" hidden></p></div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="field-section">
+                                <legend>Serviço e horário</legend>
+                                <fieldset class="choice-group">
+                                    <legend>Qual serviço você deseja?</legend>
+                                    <div class="choice-grid">
+                                        <div class="form-check choice"><input class="form-check-input" type="radio" id="servico-banho" name="servico" value="banho" required aria-describedby="erro-servico"><label class="form-check-label" for="servico-banho">Banho</label></div>
+                                        <div class="form-check choice"><input class="form-check-input" type="radio" id="servico-tosa" name="servico" value="banho-tosa" required aria-describedby="erro-servico"><label class="form-check-label" for="servico-tosa">Banho e tosa</label></div>
+                                    </div><p class="field-error" id="erro-servico" hidden></p>
+                                </fieldset>
+                                <fieldset class="choice-group">
+                                    <legend>Como o pet chega até nós?</legend>
+                                    <div class="choice-grid">
+                                        <div class="form-check choice"><input class="form-check-input" type="radio" id="transporte-loja" name="transporte" value="estabelecimento" required aria-describedby="erro-transporte"><label class="form-check-label" for="transporte-loja">Entrega no estabelecimento<span>O tutor leva e busca o pet.</span></label></div>
+                                        <div class="form-check choice"><input class="form-check-input" type="radio" id="transporte-telebusca" name="transporte" value="telebusca" required aria-describedby="erro-transporte"><label class="form-check-label" for="transporte-telebusca">Tele-busca<span>Transporte de ida e volta incluído.</span></label></div>
+                                    </div><p class="field-error" id="erro-transporte" hidden></p>
+                                </fieldset>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label" for="data">Data</label><input class="form-control" type="date" id="data" name="data" required  aria-describedby="data-ajuda erro-data"><p class="form-text" id="data-ajuda">Escolha uma data a partir de hoje.</p><p class="field-error" id="erro-data" hidden></p></div>
+                                    <div class="col-md-6"><label class="form-label" for="horario">Horário</label><input class="form-control" type="time" id="horario" name="horario" required step="60" aria-describedby="horario-ajuda erro-horario"><p class="form-text" id="horario-ajuda">A data e o horário devem estar no futuro, no fuso do seu dispositivo.</p><p class="field-error" id="erro-horario" hidden></p></div>
+                                </div>
+                            </fieldset>
+                            <div class="form-check demo-check"><input class="form-check-input" type="checkbox" id="ciente" name="ciente" required aria-describedby="erro-ciente"><label class="form-check-label" for="ciente">Estou ciente de que este agendamento é apenas uma simulação.</label><p class="field-error" id="erro-ciente" hidden></p></div>
+                            <div class="form-actions"><button class="btn btn-primary" type="submit">Confirmar simulação</button><button class="btn btn-outline-primary" type="reset">Limpar formulário</button></div>
+                        </fieldset>
+                    </form>
+                </div>
+                <aside class="col-lg-4" aria-labelledby="resumo-titulo">
+                    <div class="booking-summary">
+                        <p class="eyebrow">Seu cuidado, do seu jeito</p><h2 id="resumo-titulo">Resumo da escolha</h2>
+                        <dl><dt>Serviço</dt><dd id="resumo-servico">Escolha um serviço.</dd><dt>Transporte</dt><dd id="resumo-transporte">Escolha como trazer seu pet.</dd></dl>
+                        <p class="summary-total" role="status" aria-live="polite">Valor previsto <strong id="resumo-valor">—</strong></p>
+                        <p>O valor considera a modalidade de transporte escolhida.</p>
+                        <a href="servicos.html">Consultar todos os serviços</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <p class="footer-brand">Mundo das Patas <span>— Petshop</span></p>
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="academic-note"><small>Projeto acadêmico demonstrativo — Fase 2.</small></p>
+            </div>
+            <div>
+                <h2>Contato e informações</h2>
+                <address>Contato demonstrativo:<br>contato@mundodaspatas.example</address>
+                <p class="author">Autoria: Gustavo da Silveira Costa<br>Fundamentos de Sistemas Web, PUCRS.</p>
+            </div>
+            <nav aria-label="Navegação do rodapé">
+                <h2>Explore o site</h2>
+                <ul class="footer-nav"><li><a class="footer-link" href="index.html">Início</a></li>
+                    <li><a class="footer-link" href="produtos.html">Produtos</a></li>
+                    <li><a class="footer-link" href="servicos.html">Serviços</a></li>
+                    <li><a class="footer-link" href="agendamento.html" aria-current="page">Agendamento</a></li></ul>
+                <a class="footer-link back-top" href="#conteudo">Voltar ao início do conteúdo</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

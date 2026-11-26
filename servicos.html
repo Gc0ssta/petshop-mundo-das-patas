@@ -1,76 +1,103 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conheça as quatro modalidades de banho e tosa do Mundo das Patas — Petshop, com e sem tele-busca, suas descrições e preços.">
+    <meta name="description" content="Banho e tosa com ou sem tele-busca: conheça as modalidades, preços e o agendamento demonstrativo.">
     <title>Serviços | Mundo das Patas — Petshop</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="js/site.js" defer></script>
 </head>
 <body>
-    <a href="#conteudo">Ir para o conteúdo</a>
-    <header>
-        <p><strong>Mundo das Patas — Petshop</strong></p>
-        <p>Carinho e cuidado para o dia a dia do seu pet.</p>
-        <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="produtos.html">Produtos</a></li>
-                <li><a href="servicos.html" aria-current="page">Serviços</a></li>
-            </ul>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container topbar-inner">
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="clock"><span>Horário no seu dispositivo:</span> <time id="relogio" aria-live="off">—</time></p>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+            <div class="container">
+                <a class="brand navbar-brand" href="index.html" aria-label="Mundo das Patas — Petshop, início">
+                    <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="14" cy="13" rx="5" ry="7" transform="rotate(-25 14 13)"/><ellipse cx="27" cy="10" rx="5" ry="7"/><ellipse cx="38" cy="18" rx="5" ry="7" transform="rotate(25 38 18)"/><ellipse cx="6" cy="26" rx="4" ry="6" transform="rotate(-35 6 26)"/><path d="M14 31c3-9 10-13 16-7 6 6 12 12 7 17-4 4-9-1-14-1-6 0-13 2-13-3 0-2 2-4 4-6Z"/></svg></span>
+                    <span>Mundo das Patas<small>Petshop</small></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir ou fechar menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu-principal">
+                    <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicos.html" aria-current="page">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link nav-booking" href="agendamento.html">Agendamento</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
     </header>
-
-    <main id="conteudo">
-        <h1>Serviços de banho e tosa</h1>
-        <p>Conheça as opções de banho e tosa do Mundo das Patas, com ou sem tele-busca, e escolha os cuidados que combinam com a rotina do seu pet.</p>
-
-        <section aria-labelledby="tele-busca">
-            <h2 id="tele-busca">Como funciona a tele-busca</h2>
-            <p>Na modalidade <strong>com tele-busca</strong>, o preço inclui buscar o pet na residência do tutor e levá-lo de volta após o serviço. Na modalidade <strong>sem tele-busca</strong>, o tutor é responsável por levar e buscar o animal no petshop.</p>
+    <main id="conteudo" tabindex="-1">
+        <div class="page-intro container">
+            <p class="eyebrow">Cuidado do começo ao fim</p><h1>Serviços de banho e tosa</h1>
+            <p>Conheça as opções de banho e tosa do Mundo das Patas, com ou sem tele-busca, e escolha os cuidados que combinam com a rotina do seu pet.</p>
+        </div>
+        <section class="container transport-section" aria-labelledby="tele-busca">
+            <div class="transport-note"><span class="transport-mark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="14" cy="13" rx="5" ry="7" transform="rotate(-25 14 13)"/><ellipse cx="27" cy="10" rx="5" ry="7"/><ellipse cx="38" cy="18" rx="5" ry="7" transform="rotate(25 38 18)"/><ellipse cx="6" cy="26" rx="4" ry="6" transform="rotate(-35 6 26)"/><path d="M14 31c3-9 10-13 16-7 6 6 12 12 7 17-4 4-9-1-14-1-6 0-13 2-13-3 0-2 2-4 4-6Z"/></svg></span><div><h2 id="tele-busca">Como funciona a tele-busca</h2><p>Na modalidade <strong>com tele-busca</strong>, o preço inclui buscar o pet na residência do tutor e levá-lo de volta após o serviço. Na modalidade <strong>sem tele-busca</strong>, o tutor é responsável por levar e buscar o animal no petshop.</p></div></div>
         </section>
-
-        <section aria-labelledby="modalidades">
-            <h2 id="modalidades">Modalidades e preços</h2>
-            <article>
-                <h3>Banho — sem tele-busca</h3>
-                <p>Banho para limpeza da pelagem, seguido de enxágue, secagem e escovação.</p>
-                <p><strong>Tele-busca:</strong> não incluída. O tutor leva e busca o pet.</p>
-                <p><strong>Preço: R$ 50,00</strong></p>
-            </article>
-            <article>
-                <h3>Banho — com tele-busca</h3>
-                <p>Banho para limpeza da pelagem, seguido de enxágue, secagem e escovação, com transporte de ida e volta entre a residência do tutor e o petshop.</p>
-                <p><strong>Tele-busca:</strong> incluída no preço.</p>
-                <p><strong>Preço: R$ 70,00</strong></p>
-            </article>
-            <article>
-                <h3>Banho e tosa — sem tele-busca</h3>
-                <p>Banho, enxágue, secagem e escovação, acompanhados do corte da pelagem para a higiene e o cuidado do pet.</p>
-                <p><strong>Tele-busca:</strong> não incluída. O tutor leva e busca o pet.</p>
-                <p><strong>Preço: R$ 90,00</strong></p>
-            </article>
-            <article>
-                <h3>Banho e tosa — com tele-busca</h3>
-                <p>Banho, enxágue, secagem, escovação e corte da pelagem, com transporte de ida e volta entre a residência do tutor e o petshop.</p>
-                <p><strong>Tele-busca:</strong> incluída no preço.</p>
-                <p><strong>Preço: R$ 110,00</strong></p>
-            </article>
+        <section class="container section-space" aria-labelledby="modalidades">
+            <div class="section-heading"><div><p class="eyebrow">Escolha o cuidado</p><h2 id="modalidades">Modalidades e preços</h2></div></div>
+            <div class="row g-4">
+                <div class="col-md-6"><article class="service-card">
+                    <div class="service-topline"><span class="pill">No estabelecimento</span><span class="service-symbol" aria-hidden="true">✳</span></div>
+                    <h3>Banho — sem tele-busca</h3><p>Banho para limpeza da pelagem, seguido de enxágue, secagem e escovação.</p>
+                    <p class="transport-label">Tele-busca: não incluída. O tutor leva e busca o pet.</p>
+                    <div class="service-bottom"><p class="price"><span class="visually-hidden">Preço: </span>R$ 50,00</p><a class="btn btn-outline-primary" href="agendamento.html?servico=banho&amp;transporte=estabelecimento">Simular agendamento</a></div>
+                </article></div>
+                <div class="col-md-6"><article class="service-card">
+                    <div class="service-topline"><span class="pill">Com transporte</span><span class="service-symbol" aria-hidden="true">✳</span></div>
+                    <h3>Banho — com tele-busca</h3><p>Banho para limpeza da pelagem, seguido de enxágue, secagem e escovação, com transporte de ida e volta entre a residência do tutor e o petshop.</p>
+                    <p class="transport-label">Tele-busca: incluída no preço.</p>
+                    <div class="service-bottom"><p class="price"><span class="visually-hidden">Preço: </span>R$ 70,00</p><a class="btn btn-outline-primary" href="agendamento.html?servico=banho&amp;transporte=telebusca">Simular agendamento</a></div>
+                </article></div>
+                <div class="col-md-6"><article class="service-card">
+                    <div class="service-topline"><span class="pill">No estabelecimento</span><span class="service-symbol" aria-hidden="true">✦</span></div>
+                    <h3>Banho e tosa — sem tele-busca</h3><p>Banho, enxágue, secagem e escovação, acompanhados do corte da pelagem para a higiene e o cuidado do pet.</p>
+                    <p class="transport-label">Tele-busca: não incluída. O tutor leva e busca o pet.</p>
+                    <div class="service-bottom"><p class="price"><span class="visually-hidden">Preço: </span>R$ 90,00</p><a class="btn btn-outline-primary" href="agendamento.html?servico=banho-tosa&amp;transporte=estabelecimento">Simular agendamento</a></div>
+                </article></div>
+                <div class="col-md-6"><article class="service-card service-featured">
+                    <div class="service-topline"><span class="pill">Com transporte</span><span class="service-symbol" aria-hidden="true">✦</span></div>
+                    <h3>Banho e tosa — com tele-busca</h3><p>Banho, enxágue, secagem, escovação e corte da pelagem, com transporte de ida e volta entre a residência do tutor e o petshop.</p>
+                    <p class="transport-label">Tele-busca: incluída no preço.</p>
+                    <div class="service-bottom"><p class="price"><span class="visually-hidden">Preço: </span>R$ 110,00</p><a class="btn btn-lime" href="agendamento.html?servico=banho-tosa&amp;transporte=telebusca">Simular agendamento</a></div>
+                </article></div>
+            </div>
         </section>
     </main>
-
-    <footer>
-        <h2>Contato e informações</h2>
-        <p>Autoria: Gustavo da Silveira Costa — Fundamentos de Sistemas Web, PUCRS.</p>
-        <p><small>Projeto acadêmico demonstrativo — Fase 1.</small></p>
-        <address>Contato demonstrativo: contato@mundodaspatas.example</address>
-        <nav aria-label="Navegação do rodapé">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="produtos.html">Produtos</a></li>
-                <li><a href="servicos.html" aria-current="page">Serviços</a></li>
-            </ul>
-        </nav>
-        <p><a href="#conteudo">Voltar ao início do conteúdo</a></p>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <p class="footer-brand">Mundo das Patas <span>— Petshop</span></p>
+                <p>Carinho e cuidado para o dia a dia do seu pet.</p>
+                <p class="academic-note"><small>Projeto acadêmico demonstrativo — Fase 2.</small></p>
+            </div>
+            <div>
+                <h2>Contato e informações</h2>
+                <address>Contato demonstrativo:<br>contato@mundodaspatas.example</address>
+                <p class="author">Autoria: Gustavo da Silveira Costa<br>Fundamentos de Sistemas Web, PUCRS.</p>
+            </div>
+            <nav aria-label="Navegação do rodapé">
+                <h2>Explore o site</h2>
+                <ul class="footer-nav"><li><a class="footer-link" href="index.html">Início</a></li>
+                    <li><a class="footer-link" href="produtos.html">Produtos</a></li>
+                    <li><a class="footer-link" href="servicos.html" aria-current="page">Serviços</a></li>
+                    <li><a class="footer-link" href="agendamento.html">Agendamento</a></li></ul>
+                <a class="footer-link back-top" href="#conteudo">Voltar ao início do conteúdo</a>
+            </nav>
+        </div>
     </footer>
 </body>
 </html>
